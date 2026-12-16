@@ -162,7 +162,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
         icon: 'copy',
         searchText: 'copy cli docker git clone setup terminal postgres',
         perform: () => {
-          const cmd = `git clone https://github.com/miladgk/industrial-energy-sql-pipeline.git\ncd industrial-energy-sql-pipeline\ncp config_template.yaml config.yaml\npip install -r requirements.txt\ndocker compose up -d\nmake db-setup snapshot-restore quality-checks`;
+          const cmd = `git clone https://github.com/miladgk/industrial-energy-sql-pipeline.git\ncd industrial-energy-sql-pipeline\ncp config_template.yaml config.yaml  # set user: admin and your password\necho 'POSTGRES_PASSWORD=choose-a-password' > .env  # same password\npip install -r requirements.txt\ndocker compose up -d\nmake db-setup snapshot-restore quality-checks`;
           navigator.clipboard?.writeText(cmd);
           setCopiedCli(true);
           window.setTimeout(() => {

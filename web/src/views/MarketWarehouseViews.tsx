@@ -757,7 +757,8 @@ export const EngineeringView: React.FC<ViewProps> = ({ data }) => {
 
   const setupCmd = `git clone https://github.com/miladgk/industrial-energy-sql-pipeline.git
 cd industrial-energy-sql-pipeline
-cp config_template.yaml config.yaml
+cp config_template.yaml config.yaml  # set user: admin and your password
+echo 'POSTGRES_PASSWORD=choose-a-password' > .env  # same password
 pip install -r requirements.txt
 docker compose up -d
 make db-setup snapshot-restore quality-checks
