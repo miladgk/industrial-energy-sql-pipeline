@@ -24,8 +24,6 @@ env/
 
 # Generated outputs (large files)
 outputs/*.csv
-data/raw/*.csv
-data/processed/*.csv
 
 # OS
 .DS_Store

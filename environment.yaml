@@ -1,19 +1,10 @@
 name: energy-analytics
 channels:
   - conda-forge
-  - defaults
 dependencies:
-  - python=3.11.15
-  - pandas=2.1.4
-  - numpy=1.26.4
-  - psycopg2=2.9.12
-  - sqlalchemy=2.0.51
-  - pyyaml=6.0.3
-  - defusedxml=0.7.1
-  - scikit-learn=1.5.2
-  - pip=26.2.2
+  - python=3.11
+  - pip
+  # The pinned versions live in one place: the requirements files.
   - pip:
-      - fastapi==0.163.0
-      - pytest==9.2.0
-      - uvicorn[standard]==0.27.0
-
+      - -r requirements.txt
+      - -r requirements-dev.txt
