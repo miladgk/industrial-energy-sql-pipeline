@@ -62,7 +62,7 @@ jobs:
         image: postgres:16
         env:
           POSTGRES_USER: admin
-          POSTGRES_PASSWORD: password
+          POSTGRES_PASSWORD: ${{ github.run_id }}-${{ github.run_attempt }}
           POSTGRES_DB: energy_analytics
         ports:
           - 5432:5432
@@ -72,7 +72,7 @@ jobs:
           --health-timeout 5s
           --health-retries 10
     env:
-      DATABASE_URL: postgresql://admin:password@localhost:5432/energy_analytics
+      DATABASE_URL: postgresql://admin:${{ github.run_id }}-${{ github.run_attempt }}@localhost:5432/energy_analytics
       DATABASE_SSLMODE: disable
       GH_TOKEN: ${{ github.token }}
     steps:

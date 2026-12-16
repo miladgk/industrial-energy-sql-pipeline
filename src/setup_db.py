@@ -1,7 +1,7 @@
 """
 setup_db.py
 ~~~~~~~~~~~
-Reads sql/schema/01_create_tables.sql and executes it against the
+Executes every .sql file in sql/schema/, in file-name order, against the
 configured PostgreSQL database.
 
 Use this when:
@@ -12,8 +12,8 @@ Use this when:
 Usage:
     python src/setup_db.py
 
-The script is idempotent — every CREATE TABLE and CREATE INDEX uses
-IF NOT EXISTS, so running it on an already-configured database is safe.
+The script is idempotent — the schema files create only what is missing
+or replace it, so running it on an already-configured database is safe.
 """
 
 import os
