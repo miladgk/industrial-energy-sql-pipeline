@@ -4,7 +4,7 @@ services:
     container_name: energy_analytics_db
     environment:
       POSTGRES_USER: admin
-      POSTGRES_PASSWORD: password
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?Set POSTGRES_PASSWORD in your environment}
       POSTGRES_DB: energy_analytics
     ports:
       - "5432:5432"

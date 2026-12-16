@@ -233,7 +233,8 @@ Plus a Locust load test, bandit and pip-audit in CI.
 ```bash
 git clone https://github.com/miladgk/industrial-energy-sql-pipeline.git
 cd industrial-energy-sql-pipeline
-cp config_template.yaml config.yaml          # database credentials match docker-compose.yml
+cp config_template.yaml config.yaml          # set database user: admin and your password
+echo 'POSTGRES_PASSWORD=choose-a-password' > .env   # same password; docker compose reads .env (git-ignored)
 pip install -r requirements.txt
 docker compose up -d                         # PostgreSQL
 make db-setup snapshot-restore quality-checks   # the published warehouse, no API key needed
